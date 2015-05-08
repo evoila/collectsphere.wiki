@@ -1,1 +1,5 @@
-test
+Before we start installing and configuring collectd, collectsphere, graphite and grafana, I want to start out with a brief overview of the overall architecture:
+
+The final goal of the entire project was to create performance dashboards for vSphere with Open Source software only. Real time, short and long term data had to be displayed to allow performance troubleshooting as well as long term pattern recognition and trend analysis. Or course, VMware vRealize Operations Manager would have provided that, too, but at high purchase cost and possibly high integration cost into the existing monitoring and dashboard infrastructure that already exists.
+
+Collectd seemd to be the obvious choice to hook into: I provides the mechanisms that allow efficient grabbing of performance data making use of intensive caching which proved to be extremely important: The vSphere API (https://www.vmware.com/support/developer/vc-sdk/visdk41pubs/ApiReference/) is not exactly made for efficient grabbing of performance data without a good mechanism to cache object information. We decided to use Python to develop the plugin and Pysphere (https://code.google.com/p/pysphere/) to access the vSphere API.
