@@ -1,7 +1,3 @@
-Before we start installing and configuring Collectd, collectsphere, Graphite
-and Grafana, I want to start out with a brief overview of the overall
-architecture:
-
 The final goal of the entire project was to create performance dashboards for
 vSphere with Open Source software only. Real time, short and long term data had
 to be displayed to allow performance troubleshooting as well as long term
