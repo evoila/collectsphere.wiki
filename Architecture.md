@@ -6,4 +6,6 @@ Collectd seemd to be the obvious choice to hook into: I provides the mechanisms 
 
 So, the target architecture of my development looks like that:
 
+![](https://raw.githubusercontent.com/evoila/collectsphere/master/docs/Architecture.png)
 
+Collectsphere integrates into Collectd as a Python plugin and feeds values into Collectd. Collectd dispatches those values to a Graphite writer plugin which sends the values to the Graphite system  - usually via UDP. Graphite stores the data and provides access for Grafana. Finally, Grafana accesses data from Graphite and displays it in nice and clean dashboards.
