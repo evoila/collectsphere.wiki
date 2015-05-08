@@ -1,7 +1,7 @@
 Welcome to the collectsphere wiki!
 
-Architecture
-Installation
+1. Architecture
+2. Installation
 * Collectd + collectsphere
 * Graphite + Grafana
 * Example Dashboard
