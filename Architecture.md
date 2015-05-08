@@ -11,4 +11,5 @@ So, the target architecture of my development looks like that:
 Collectsphere integrates into Collectd as a Python plugin and feeds values into Collectd. Collectd dispatches those values to a Graphite writer plugin which sends the values to the Graphite system  - usually via UDP. Graphite stores the data and provides access for Grafana. Finally, Grafana accesses data from Graphite and displays it in nice and clean dashboards.
 
 [1] https://www.vmware.com/support/developer/vc-sdk/visdk41pubs/ApiReference
+
 [2] https://code.google.com/p/pysphere/
