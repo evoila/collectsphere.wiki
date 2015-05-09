@@ -126,6 +126,8 @@ Now edit the file to match your environment:
         </Module>
     </Plugin>
 
+The names of metrics listed in Host_Counters and VM_Counters are those used by the vSphere API. An easy way to find possible values is demonstrated here: [Metric Names](https://github.com/evoila/collectsphere/wiki/Metric-Names)
+
 ## Copy Collectsphere To The Modules Directory
 
 In the configuration above, we told collectd to load module called
