@@ -146,10 +146,10 @@ In /var/log/syslog you should be seeing the same messages you already know from
 our manual run before. You should see the InventoryWatchDog refreshing its
 cache. After that lines like
 
-May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 1 threads to fetch host metrics.
-May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 76 threads to fetch VM metrics.
-May  9 10:50:45 collectsphere collectd[2124]: read_callback: Spawned a total of 77 threads to fetch Host and VM metrics.
-May  9 10:50:49 collectsphere collectd[2124]: read_callback: Dispatched a total of 81 values to collectd.
+    May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 1 threads to fetch host metrics.
+    May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 76 threads to fetch VM metrics.
+    May  9 10:50:45 collectsphere collectd[2124]: read_callback: Spawned a total of 77 threads to fetch Host and VM metrics.
+    May  9 10:50:49 collectsphere collectd[2124]: read_callback: Dispatched a total of 81 values to collectd.
 
 confirm the proper functionality of collectsphere.
 
