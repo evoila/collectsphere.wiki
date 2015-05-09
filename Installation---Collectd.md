@@ -84,14 +84,14 @@ something like this:
     LoadPlugin write_graphite
     <Plugin write_graphite>
            <Node "localhost">
-                   Host "localhost"
-                   Port "2003"
-                   Protocol "udp"
-                   LogSendErrors true
-                   Prefix "collectd."
-                       StoreRates true
-               AlwaysAppendDS false
-                   EscapeCharacter "_"
+                    Host "localhost"
+                    Port "2003"
+                    Protocol "udp"
+                    LogSendErrors true
+                    Prefix "collectd."
+                    StoreRates true
+                    AlwaysAppendDS false
+                    EscapeCharacter "_"
            </Node>
     </Plugin>
 
