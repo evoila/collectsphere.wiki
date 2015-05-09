@@ -91,7 +91,7 @@ something like this:
                     Prefix "collectd."
                     StoreRates true
                     AlwaysAppendDS false
-                    EscapeCharacter "_"
+                    EscapeCharacter "."
            </Node>
     </Plugin>
 
