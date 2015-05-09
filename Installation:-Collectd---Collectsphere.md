@@ -86,7 +86,7 @@ something like this:
            <Node "localhost">
                     Host "localhost"
                     Port "2003"
-                    Protocol "udp"
+                    Protocol "tcp"
                     LogSendErrors true
                     Prefix "collectd."
                     StoreRates true
