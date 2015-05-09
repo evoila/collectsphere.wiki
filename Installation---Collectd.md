@@ -5,11 +5,13 @@ The installation process will be demonstrated on Ubuntu 14.04 LTS:
 1. Install Git and clone the collectsphere repository
 
 `apt-get install git-core`
+
 `git clone https://github.com/evoila/collectsphere.git`
 
 2. Install dependencies for collectsphere
 
 `apt-get install -y python-pip`
+
 `pip install pysphere`
 
 3. Perform a manual run
@@ -20,11 +22,15 @@ The installation process will be demonstrated on Ubuntu 14.04 LTS:
 
 Edit the lines that configure collectsphere to look like this:
 
-`children.append(Conf('Name', ('test',)))
-children.append(Conf('Host', ('r1.vxpertise.net',)))
-children.append(Conf('Port', ('4430',)))
-children.append(Conf('Username', ('root',)))
-children.append(Conf('Password', ('*********',)))`
+`children.append(Conf('Name', ('test',)))`
+
+`children.append(Conf('Host', ('r1.vxpertise.net',)))`
+
+`children.append(Conf('Port', ('4430',)))`
+
+`children.append(Conf('Username', ('root',)))`
+
+`children.append(Conf('Password', ('*********',)))`
 
 
 
