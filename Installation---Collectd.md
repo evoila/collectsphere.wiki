@@ -2,16 +2,16 @@ The first step is to deploy a system that is going to run Collectd and the Colle
 
 The installation process will be demonstrated on Ubuntu 14.04 LTS:
 
-# Download Collectsphere and prepare the environment
+# Clone Collectsphere And Install Dependencies
 
-## Install Git, clone the collectsphere repository and install dependencies
+## Install Git, Clone The Collectsphere Repository And Install Dependencies
 
     apt-get install git-core
     git clone https://github.com/evoila/collectsphere.git
     apt-get install -y python-pip
     pip install pysphere
 
-## Perform a manual run
+## Perform A Manual Run
     cd collectsphere
     cp run.py run-test.py
     vim run-test.py
@@ -58,9 +58,9 @@ The output should look something like this:
     host=None, plugin=collectsphere, plugin_instance=None, time=None, type=gauge, type_instance=lab cluster.host.node00.cpu.all.usage.perc, values=[3134.0], meta=None
     host=None, plugin=collectsphere, plugin_instance=None, time=None, type=gauge, type_instance=lab cluster.host.node00.disk.all.usage.KBps, values=[276.0], meta=None
 
-# Install and configure Collectd
+# Install And Configure Collectd
 
-## Installation and general configuration
+## Installation And First Configuration
 
     sudo apt-get install collectd
 
