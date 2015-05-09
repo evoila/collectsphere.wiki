@@ -9,8 +9,8 @@ The installation process will be demonstrated on Ubuntu 14.04 LTS:
 
 2. Install dependencies for collectsphere
 
-    apt-get install -y python-pip`
-    pip install pysphere`
+    apt-get install -y python-pip
+    pip install pysphere
 
 3. Perform a manual run
 
