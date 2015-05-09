@@ -1,4 +1,9 @@
-The first step is to deploy a system that is going to run Collectd and the Collectsphere plugin. The required resources depend highly on the size of your infrastructure. Collectsphere spawns one thread for every ESXi host and VM to fetch the data via the vSphere API. They spawn all at once utilizing a good amount of CPU power and even more memory. This is necessary in order to have a low execution time for the plugin. 
+The first step is to deploy a system that is going to run Collectd and the
+Collectsphere plugin. The required resources depend highly on the size of your
+infrastructure. Collectsphere spawns one thread for every ESXi host and VM to
+fetch the data via the vSphere API. They spawn all at once utilizing a good
+amount of CPU power and even more memory. This is necessary in order to have a
+low execution time for the plugin. 
 
 The installation process will be demonstrated on Ubuntu 14.04 LTS:
 
@@ -16,7 +21,8 @@ The installation process will be demonstrated on Ubuntu 14.04 LTS:
     cp run.py run-test.py
     vim run-test.py
 
-Edit the lines that configure collectsphere to look like this. Later, collectd will contain the configuration. This only for the manual run.
+Edit the lines that configure collectsphere to look like this. Later, collectd
+will contain the configuration. This only for the manual run.
 
     children.append(Conf('Name', ('test',)))
     children.append(Conf('Host', ('r1.vxpertise.net',)))
@@ -62,6 +68,91 @@ The output should look something like this:
 
 ## Installation And First Configuration
 
-    sudo apt-get install collectd
+    sudo apt-get install -y collectd
+    vim /etc/collect.d/collectd.conf
 
+If you would like to monitor the system collectd runs on, too, don't make any
+changes here. Otherwirse, disable all plugins by commenting out (#) the
+"LoadPlugin" lines and corresponding "Plugin" blocks below.
 
+## Enabling the Graphite Writer
+
+In order to send collected data to Graphite, enable the "write_graphite"
+plugin. As we are going to install graphite on the same host it should look
+something like this:
+
+    LoadPlugin write_graphite
+    <Plugin write_graphite>
+           <Node "localhost">
+                   Host "localhost"
+                   Port "2003"
+                   Protocol "udp"
+                   LogSendErrors true
+                   Prefix "collectd."
+                       StoreRates true
+               AlwaysAppendDS false
+                   EscapeCharacter "_"
+           </Node>
+    </Plugin>
+
+## Configure Collectsphere
+
+Go to the collectsphere repository you cloned before and copy the example
+collectsphere.conf file to /etc/collect.d/collectd.conf.d:
+
+    cd collectsphere
+    cp collectsphere.conf /etc/collectd/collectd.conf.d/
+
+Now edit the file to match your environment:
+
+    vim /etc/collectd/collectd.conf.d/collectsphere.conf
+
+    <LoadPlugin "python">
+        Globals true
+    </LoadPlugin>
+
+    <Plugin "python">
+        ModulePath "/usr/share/collectd/plugins"
+        Import "collectsphere"
+        <Module "collectsphere">
+            Name "vc01"
+            Host "vc01.lab.invalid"
+            Port "443"
+            Verbose "True"
+            Username "root"
+            Password "vmware"
+            Host_Counters "cpu.usage,mem.usage,disk.usage"
+            VM_Counters "cpu.usage,mem.usage"
+        </Module>
+    </Plugin>
+
+## Copy Collectsphere To The Modules Directory
+
+In the configuration above, we told collectd to load module called
+"collectsphere" from the directory /usr/share/collectd/plugins/. Now have to
+copy collectsphere to that directory, or we will get error messages from
+collectd:
+
+    mkdir -p /usr/share/collectd/plugins
+    cd collectsphere
+    cp collectsphere.py /usr/share/collectd/plugins/
+
+## Restart Collectd And Watch Log Files
+
+    tail -f /var/log/syslog | grep collectd &
+    service collectd restart
+
+In /var/log/syslog you should be seeing the same messages you already know from
+our manual run before. You should see the InventoryWatchDog refreshing its
+cache. After that lines like
+
+May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 1 threads to fetch host metrics.
+May  9 10:50:42 collectsphere collectd[2124]: read_callback: Cluster lab cluster: Spawning 76 threads to fetch VM metrics.
+May  9 10:50:45 collectsphere collectd[2124]: read_callback: Spawned a total of 77 threads to fetch Host and VM metrics.
+May  9 10:50:49 collectsphere collectd[2124]: read_callback: Dispatched a total of 81 values to collectd.
+
+confirm the proper functionality of collectsphere.
+
+There are going to be error messages from the write_graphite plugin, which
+cannot send values to Graphite. Obviously, this is due to Graphite not being
+there yet.
