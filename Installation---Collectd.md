@@ -2,18 +2,14 @@ The first step is to deploy a system that is going to run Collectd and the Colle
 
 The installation process will be demonstrated on Ubuntu 14.04 LTS:
 
-1. Install Git and clone the collectsphere repository
+1. Install Git, clone the collectsphere repository and install dependencies
 
     apt-get install git-core
     git clone https://github.com/evoila/collectsphere.git
-
-2. Install dependencies for collectsphere
-
     apt-get install -y python-pip
     pip install pysphere
 
-3. Perform a manual run
-
+2. Perform a manual run
     cd collectsphere
     cp run.py run-test.py
     vim run-test.py
