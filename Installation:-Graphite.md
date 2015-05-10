@@ -62,3 +62,9 @@ In order not the get an error message from Graphite about a read-only database, 
 
     chown _graphite:_graphite /var/lib/graphite/graphite.db
     chmod 660 /var/lib/graphite/graphite.db
+
+# Accessing Graphite
+
+Open your browser to http://<IP>:3000
+
+The default username and password is admin / admin
