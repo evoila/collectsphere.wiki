@@ -68,3 +68,5 @@ In order not the get an error message from Graphite about a read-only database, 
 Open your browser to http://<IP>:3000
 
 The default username and password is admin / admin
+
+At the moment, I have a demo system running at [http://88.198.249.51:3000](http://88.198.249.51:3000) which can be accessed with username "demo" and password "demo".
